@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #FAFAF8; color: #1a1a1a; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 3rem; border-bottom: 0.5px solid rgba(0,0,0,0.1); background: #FAFAF8; position: sticky; top: 0; z-index: 10; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; color: #1a1a1a; letter-spacing: -0.01em; line-height: 1.2; }
+  .logo span { color: #0F6E56; }
+  .logo small { display: block; font-size: 0.7rem; font-family: 'DM Sans', sans-serif; font-weight: 400; color: #888; letter-spacing: 0.06em; text-transform: uppercase; }
+  nav ul { display: flex; gap: 2rem; list-style: none; }
+  nav ul a { font-size: 0.875rem; color: #555; text-decoration: none; font-weight: 400; transition: color 0.2s; }
+  nav ul a:hover { color: #1a1a1a; }
+  .nav-cta { background: #0F6E56; color: white; padding: 0.55rem 1.25rem; border-radius: 6px; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: #085041; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; align-items: center; padding: 4rem 3rem; gap: 4rem; max-width: 1100px; margin: 0 auto; }
+  .hero-tag { display: inline-block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; color: #0F6E56; background: #E1F5EE; padding: 0.3rem 0.75rem; border-radius: 100px; margin-bottom: 1.25rem; text-transform: uppercase; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.2rem; line-height: 1.18; font-weight: 600; color: #1a1a1a; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: italic; color: #0F6E56; }
+  .hero p { font-size: 1.05rem; color: #555; line-height: 1.75; margin-bottom: 2rem; font-weight: 300; max-width: 420px; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary { background: #1a1a1a; color: white; padding: 0.75rem 1.75rem; border-radius: 7px; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: background 0.2s; display: inline-block; }
+  .btn-primary:hover { background: #333; }
+  .btn-secondary { color: #0F6E56; font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+  .btn-secondary:hover { text-decoration: underline; }
+
+  .hero-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-card { background: white; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1.25rem; }
+  .stat-card.accent { background: #0F6E56; color: white; }
+  .stat-card .num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 600; line-height: 1; margin-bottom: 0.3rem; }
+  .stat-card .label { font-size: 0.8rem; color: #888; font-weight: 400; }
+  .stat-card.accent .label { color: rgba(255,255,255,0.7); }
+  .subject-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; background: white; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1rem 1.25rem; }
+  .chip { background: #F1EFE8; color: #444; font-size: 0.78rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 100px; }
+
+  .services-wrap { background: white; padding: 5rem 3rem; }
+  .section-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; color: #0F6E56; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 600; color: #1a1a1a; margin-bottom: 3rem; letter-spacing: -0.02em; max-width: 500px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 1100px; margin: 0 auto; }
+  .service-card { border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1.75rem; transition: border-color 0.2s; }
+  .service-card:hover { border-color: #0F6E56; }
+  .service-icon { width: 42px; height: 42px; background: #E1F5EE; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: #0F6E56; font-size: 20px; }
+  .service-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .service-card p { font-size: 0.875rem; color: #666; line-height: 1.65; }
+
+  .testimonials-wrap { background: #FAFAF8; padding: 5rem 3rem; }
+  .testimonials-inner { max-width: 1100px; margin: 0 auto; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .t-card { background: white; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 14px; padding: 1.5rem; }
+  .t-quote { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; color: #333; line-height: 1.65; margin-bottom: 1rem; }
+  .t-attribution { font-size: 0.78rem; color: #888; }
+  .t-card.featured { border-color: #0F6E56; border-width: 1.5px; }
+  .t-card.featured .t-quote { color: #1a1a1a; }
+
+  .why-wrap { padding: 5rem 3rem; background: white; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; max-width: 1100px; margin: 0 auto; }
+  .why-list { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .why-item { display: flex; gap: 1rem; }
+  .why-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: #0F6E56; min-width: 2rem; line-height: 1; }
+  .why-item h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.25rem; }
+  .why-item p { font-size: 0.85rem; color: #666; line-height: 1.6; }
+  .about-block { background: #F1EFE8; border-radius: 16px; padding: 2rem; }
+  .about-block p { font-size: 0.95rem; color: #444; line-height: 1.8; margin-bottom: 1rem; font-weight: 300; }
+  .about-block p:last-child { margin-bottom: 0; }
+  .about-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: #1a1a1a; margin-bottom: 0.25rem; }
+  .about-role { font-size: 0.8rem; color: #0F6E56; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+
+  .contact-wrap { background: #1a1a1a; padding: 5rem 3rem; }
+  .contact-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .contact-wrap h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: white; margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .contact-wrap h2 em { color: #5DCAA5; font-style: italic; }
+  .contact-wrap p { color: rgba(255,255,255,0.55); font-size: 1rem; margin-bottom: 2.5rem; line-height: 1.7; }
+  .contact-form { display: flex; flex-direction: column; gap: 0.75rem; max-width: 460px; margin: 0 auto; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .contact-form input, .contact-form textarea, .contact-form select { width: 100%; padding: 0.8rem 1rem; border-radius: 8px; border: 0.5px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: white; font-size: 0.9rem; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: #5DCAA5; }
+  .contact-form textarea { resize: none; height: 100px; }
+  .contact-form select { color: rgba(255,255,255,0.5); }
+  .contact-form select option { background: #2a2a2a; color: white; }
+  .submit-btn { background: #0F6E56; color: white; border: none; padding: 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; width: 100%; }
+  .submit-btn:hover { background: #085041; }
+
+  footer { border-top: 0.5px solid rgba(0,0,0,0.08); padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; background: #FAFAF8; }
+  footer .logo { font-size: 1rem; }
+  footer p { font-size: 0.8rem; color: #999; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    Writer's Workshop
+    <small>with Mr. Stuck</small>
+  </div>
+  <ul>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Student voices</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Book a session</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-tag">Writing Tutoring — All Ages</div>
+    <h1>Find your <em>voice.</em><br>Master the page.</h1>
+    <p>One-on-one writing tutoring with Michael Stuck — helping students at every level discover how to write with clarity, confidence, and creativity.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Get started →</a>
+      <a href="#" class="btn-secondary">Read student reviews ↓</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-card accent">
+      <div class="num">All</div>
+      <div class="label">Ages & grade levels welcome</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" style="color:#0F6E56">1:1</div>
+      <div class="label">Always personalised sessions</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" style="color:#0F6E56">★★★★★</div>
+      <div class="label">Student-rated instruction</div>
+    </div>
+    <div class="stat-card" style="background:#F1EFE8">
+      <div class="num">Mr. S</div>
+      <div class="label">Your writing guide</div>
+    </div>
+    <div class="subject-chips">
+      <span class="chip">Narrative writing</span>
+      <span class="chip">Creative writing</span>
+      <span class="chip">Essay writing</span>
+      <span class="chip">Grammar & mechanics</span>
+      <span class="chip">Reading comprehension</span>
+      <span class="chip">Persuasive writing</span>
+      <span class="chip">College essays</span>
+    </div>
+  </div>
+</section>
+
+<div class="services-wrap">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">What we offer</div>
+    <div class="section-title">Writing support at every stage</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">✍️</div>
+        <h3>Creative & narrative writing</h3>
+        <p>From short stories to personal essays — students learn to write with voice, structure, and imagination. All ages and skill levels.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📄</div>
+        <h3>Academic essay writing</h3>
+        <p>Thesis development, argumentation, evidence, and editing — building the skills that power success across every subject.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📖</div>
+        <h3>Reading & comprehension</h3>
+        <p>Strengthening the reading foundation that great writing depends on — analysis, inference, and critical thinking skills.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <h3>College essay prep</h3>
+        <p>Personal statement coaching that helps students find their story and present it in a way that stands out to admissions readers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔤</div>
+        <h3>Grammar & mechanics</h3>
+        <p>Clear, confident command of the rules — taught in context, not in isolation, so skills actually stick and transfer.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Online & in-person</h3>
+        <p>Flexible sessions built around your schedule — available remotely or locally, at a pace that works for your student.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="testimonials-wrap">
+  <div class="testimonials-inner">
+    <div class="section-label">Student voices</div>
+    <div class="section-title">What students say about Mr. Stuck</div>
+    <div class="testimonials-grid">
+      <div class="t-card featured">
+        <div class="t-quote">"This class is one of my favorites, and I have nothing negative to say about how Mr. Stuck teaches. I adore the amount of writing we do — Mr. Stuck always figures out a way to make it interesting."</div>
+        <div class="t-attribution">Student survey respondent</div>
+      </div>
+      <div class="t-card">
+        <div class="t-quote">"Mr. Stuck keeps the students engaged and interested. My favorite part is that he takes time to learn his students' interests."</div>
+        <div class="t-attribution">Student survey respondent</div>
+      </div>
+      <div class="t-card">
+        <div class="t-quote">"Very nice and the students love him. He is very chill and easy going — and always willing to help."</div>
+        <div class="t-attribution">Student survey respondent</div>
+      </div>
+      <div class="t-card">
+        <div class="t-quote">"The teacher is very fun and his class is very entertaining. Nothing really — it's a great class."</div>
+        <div class="t-attribution">Student survey respondent</div>
+      </div>
+      <div class="t-card">
+        <div class="t-quote">"Funny, nice, understanding. He is very easy to talk to and takes time to learn his students."</div>
+        <div class="t-attribution">Student survey respondent</div>
+      </div>
+      <div class="t-card">
+        <div class="t-quote">"Mr. Stuck is very easy to talk to and takes time to learn his students' interests."</div>
+        <div class="t-attribution">Student survey respondent</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="why-wrap">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">About</div>
+      <div class="section-title">Meet Michael Stuck</div>
+      <div class="about-block">
+        <div class="about-name">Michael Stuck</div>
+        <div class="about-role">Writer's Workshop — Writing Tutor</div>
+        <p>Michael Stuck is a passionate writing educator known for creating an environment where students feel engaged, supported, and genuinely excited about writing.</p>
+        <p>Whether working with young beginners or older students tackling college essays, Michael's approach is personal, adaptive, and always focused on helping each student find their own voice.</p>
+      </div>
+    </div>
+    <div>
+      <div class="section-label" style="margin-top:0">Why choose us</div>
+      <div class="section-title" style="margin-bottom:1.5rem">A different kind of tutoring</div>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div>
+            <h4>Personalised from day one</h4>
+            <p>Every student gets an approach built around their interests, goals, and learning style — not a one-size-fits-all curriculum.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div>
+            <h4>Engaging by design</h4>
+            <p>Students consistently describe sessions as fun, interesting, and calm — making it easier to do the hard work of improving.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div>
+            <h4>All ages, all levels</h4>
+            <p>From early elementary through college — wherever a student is with writing, there's a path forward at the Workshop.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-wrap">
+  <div class="contact-inner">
+    <h2>Ready to join the <em>Workshop?</em></h2>
+    <p>Fill in the form below and Michael will be in touch within 24 hours to arrange a free introductory session.</p>
+    <div class="contact-form">
+      <div class="form-row">
+        <input type="text" placeholder="Your name" />
+        <input type="email" placeholder="Email address" />
+      </div>
+      <input type="tel" placeholder="Phone number (optional)" />
+      <select>
+        <option value="" disabled selected>Student's grade level</option>
+        <option>Elementary (K–5)</option>
+        <option>Middle school (6–8)</option>
+        <option>High school (9–12)</option>
+        <option>College / adult</option>
+      </select>
+      <select>
+        <option value="" disabled selected>Area of focus</option>
+        <option>Creative / narrative writing</option>
+        <option>Academic essay writing</option>
+        <option>College essay prep</option>
+        <option>Grammar & mechanics</option>
+        <option>Reading comprehension</option>
+        <option>General writing support</option>
+      </select>
+      <textarea placeholder="Tell us a little about what you're looking for…"></textarea>
+      <button class="submit-btn">Send enquiry →</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="logo">Writer's Workshop <span>with Mr. Stuck</span></div>
+  <p>© 2026 Writer's Workshop with Mr. Stuck. All rights reserved.</p>
+  <p style="font-size:0.8rem;color:#999;">michael@writersworkshop.com</p>
+</footer>
+
+</body>
+</html>
